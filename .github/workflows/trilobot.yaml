@@ -4,9 +4,7 @@ name: Trilobot
 on:
   schedule:
 
-    - cron: "6 * * * *"
-
-  workflow_dispatch:
+    - cron: "*/6 * * * *"
 
 jobs:
   
