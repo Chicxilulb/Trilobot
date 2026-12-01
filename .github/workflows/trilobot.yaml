@@ -2,20 +2,13 @@
 name: Trilobot
 
 on:
-  workflow-dispatch:
-  
   schedule:
-
     - cron: "*/6 * * * *"
-
+  workflow-dispatch:
 jobs:
-  
   run-task:
-    
     runs-on: ubuntu-latest
-
     steps:
-
     - uses: actions/checkout@v4
     - name: Send bug
       env:
