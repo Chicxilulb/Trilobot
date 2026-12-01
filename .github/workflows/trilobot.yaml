@@ -4,13 +4,13 @@ name: Trilobot
 on:
   schedule:
 
-    -cron: '* * * * *'
+    - cron: '5 * * * *'
 
   workflow_dispatch:
-  
+
 jobs:
   
-  discord post:
+  run-task:
     
     runs-on: ubuntu-latest
 
