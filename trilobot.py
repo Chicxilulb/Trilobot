@@ -1,6 +1,7 @@
 import requests
+import os
 
-WEBHOOK_URL = "https://discord.com/api/webhooks/1577344979016093746/EVpB7yM3zHXqoTEqxxr6mMONJLHc5LuzENU_YCH8fPDv9Dbz2wEjsu9gd7jwLK4o-w34"
+WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL")
 
 data = {
     "content": "Hello from Python!"
