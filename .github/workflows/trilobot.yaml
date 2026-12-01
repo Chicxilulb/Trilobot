@@ -16,5 +16,6 @@ jobs:
 
     steps:
 
+    - uses: actions/checkout@v4
     - name: Send bug
       run: python3 trilobot.py
