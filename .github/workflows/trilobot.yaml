@@ -2,6 +2,8 @@
 name: Trilobot
 
 on:
+  workflow-dispatch:
+  
   schedule:
 
     - cron: "*/6 * * * *"
