@@ -4,7 +4,7 @@ name: Trilobot
 on:
   schedule:
    
-    -cron: 5 * * * *
+    -cron: * * * * *
 
 jobs:
   
@@ -15,4 +15,4 @@ jobs:
     steps:
 
     - name: Send bug
-      run: curl -i -H "Accept: application/json" -H "Content-Type:application/json" -X POST --data "{\"content\": \"Posted Via Command line https://google.com \"}" "https://discord.com/api/webhooks/1577344979016093746/EVpB7yM3zHXqoTEqxxr6mMONJLHc5LuzENU_YCH8fPDv9Dbz2wEjsu9gd7jwLK4o-w34"
+      run: python trilobot.py
