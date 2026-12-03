@@ -3,14 +3,26 @@ name: Trilobot
 
 on:
   schedule:
-    - cron: "*/6 * * * *"
+  - cron: "10 * * * *" # Runs at 02:00 UTC
   workflow_dispatch:
+
 jobs:
-  run-task:
+  build:
     runs-on: ubuntu-latest
+
     steps:
-    - uses: actions/checkout@v4
-    - name: Send bug
-      env:
+      - name: Checkout repository content
+        uses: actions/checkout@v2 # Checkout the repository content to github runner.
+
+      - name: Setup Python Version
+        uses: actions/setup-python@v2
+        with:
+          python-version: 3.8 # Install the python version needed
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip requests
+      
+      - name: Send bug
+        env:
         DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-      run: python3 trilobot.py
+        run: python trilobot.py
